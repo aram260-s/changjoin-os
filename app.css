@@ -1439,8 +1439,8 @@ button.sumcell:active .sum-v b { color: var(--accent-ink); }
 .wk-focus .pick-t { font-size: 15.5px; }
 .wk-focus .pick-m { margin-top: 3px; }
 .wk-focus .pill { margin-top: 0; }
-.wk-focus .pill.p-over { padding: 0; background: none; color: var(--ink-1); font-size: var(--fs-meta); }
-.wk-focus .pill.p-over .pill-dot { background: var(--ink-1); }
+.wk-focus .pill.p-over { padding: 0; background: none; color: var(--overdue); font-size: var(--fs-meta); }
+.wk-focus .pill.p-over .pill-dot { background: var(--overdue); }
 .wk-more-blk { padding-top: 2px; padding-bottom: 8px; }
 .wk-more-blk .week-more { margin-top: 0; border-top: 1px solid var(--line); }
 .wk-more-blk .week-more > summary { min-height: 48px; }
@@ -1649,3 +1649,69 @@ button.stat { cursor: pointer; }
 .carry-row .note { flex: none; margin: 0; font-size: 12px; color: var(--ink-3); }
 .cand-list { margin-top: 8px; }
 .rail-foot .ver { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-3); letter-spacing: .02em; }
+
+/* ═════════════════════════ v2027.24 메인 v3.1 단순화 — ① 이번 주 할 일(진척률·3건·전체) ② 메일 확인 ═════════════════════════ */
+.top-name { flex: 1; min-width: 0; margin-left: var(--s2); font-size: var(--fs-body-16); font-weight: var(--fw-sb); letter-spacing: -.01em; color: var(--ink-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-date { flex: none; font-size: var(--fs-meta); font-weight: var(--fw-m); color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  html[data-wide] .top-name { display: none; }
+}
+.week-home { padding: 18px 16px 6px; }
+.wh-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; row-gap: 2px; }
+.wh-head .h1 { min-width: 0; font-size: 24px; }
+.wh-pct { flex: none; display: inline-flex; align-items: baseline; margin: 0; white-space: nowrap; color: var(--ink-1); }
+.wh-pct-l { margin-right: 6px; font-size: 12px; font-weight: var(--fw-m); color: var(--ink-3); }
+.wh-pct b { font-size: 24px; font-weight: var(--fw-b); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.wh-pct small { margin-left: 1px; font-size: 13px; font-weight: var(--fw-m); color: var(--ink-3); }
+.wh-bar { margin-top: 12px; height: 7px; border-radius: 4px; }
+.wh-bar > i { border-radius: 4px; }
+.wh-list { margin-top: 4px; }
+.wh-list .pickrow { padding: 11px 0; }
+.wh-list .pickrow:last-child { border-bottom: 0; }
+.wh-list .pick-t { font-size: 15.5px; }
+.wh-empty { margin: 14px 0 4px; font-size: var(--fs-meta); color: var(--ink-3); }
+.wh-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; padding: 0; border: 0; background: none; font-size: var(--fs-meta); font-weight: var(--fw-sb); color: var(--ink-2); }
+.wh-all .gi { width: 14px; height: 14px; margin-left: 2px; }
+.mail-home { margin-top: 12px; padding: 0; }
+.mh-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: 12px; background: none; text-align: left; }
+.mh-row:active { background: var(--fill); }
+.mh-l { font-size: 16px; font-weight: var(--fw-sb); color: var(--ink-1); letter-spacing: -.02em; }
+.mh-r { display: inline-flex; align-items: center; font-size: var(--fs-meta); font-weight: var(--fw-sb); color: var(--ink-1); white-space: nowrap; }
+.mh-r .gi { width: 16px; height: 16px; margin-left: 4px; color: var(--ink-3); }
+.mh-row.off .mh-r { color: var(--ink-3); }
+.drow .dn.hot { color: var(--overdue); font-weight: var(--fw-sb); }
+.rail-sec { margin: 12px 0 2px; padding: 0; font-size: 11px; font-weight: var(--fw-sb); color: var(--ink-3); letter-spacing: .02em; }
+.rail-nav .rail-sec:first-child { margin-top: 0; }
+@media (max-width: 360px) { .wh-head .h1 { font-size: 21px; } .wh-pct b { font-size: 21px; } }
+/* v2027.24 레일: 대분류가 늘어 900px 높이에서도 다 보이게 압축·스크롤 허용 */
+@media (min-width: 900px) {
+  html[data-wide] .rail { overflow-y: auto; padding-top: var(--s4); padding-bottom: var(--s4); }
+  html[data-wide] .rail-who { margin-top: var(--s4); }
+  html[data-wide] .rail-scope { margin-top: var(--s4); }
+  html[data-wide] .rail-scope button { min-height: 38px; }
+  html[data-wide] .rail-nav { margin-top: var(--s4); padding-top: var(--s2); }
+  html[data-wide] .rail-nav button { min-height: 38px; font-size: 14px; }
+  html[data-wide] .rail-sec { margin: 8px 0 0; }
+  html[data-wide] .rail-nav .rail-sec:first-child { margin-top: 0; }
+}
+/* v2027.24 0차 검수 P0-4: ☰ 점(승인·확인 대기 있을 때만) */
+.hamb { position: relative; }
+.hamb-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--overdue); }
+
+/* v2027.25: 주간 목록이 지난주 것이면 진척률 자리에 "새 주간 목록 대기" */
+.wh-wait .wh-wait-v { font-size: 13px; font-weight: var(--fw-sb); color: var(--ink-3); letter-spacing: -.01em; }
+.wk-done-fold > summary { cursor: pointer; list-style: none; }
+.wk-done-fold > summary::-webkit-details-marker { display: none; }
+
+/* v2027.25: 레일 항목 1개 추가(결제 대기)로 높이 여유 확보 — 간격 미세 압축 */
+@media (min-width: 1024px) {
+  .rail .rail-nav button { min-height: 36px; }
+  .rail .rail-sec { margin: 6px 0 2px; }
+  .rail .rail-scope button { min-height: 34px; }
+  .rail .rail-lock { margin: 2px 0 4px; }
+}
+/* v2027.26: 레일 '보는 범위' 선택 막대를 글자 세로 중심에 맞춤(38px 버튼에서 글자 중심 11px) */
+html[data-wide] .rail-scope button[aria-current="true"]::before { top: 4px; margin-top: 0; }
+/* v2027.26: 지난주 목록일 때 제목 옆 태그 */
+.wh-tag { flex: none; margin-left: 8px; padding: 2px 7px; border-radius: 6px; background: var(--line); font-size: 11px; font-weight: var(--fw-sb); color: var(--ink-3); letter-spacing: -.01em; white-space: nowrap; }
+@media (max-width: 360px) { .wh-tag { font-size: 10px; padding: 2px 5px; margin-left: 5px; } }
